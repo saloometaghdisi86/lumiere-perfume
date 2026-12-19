@@ -1,7 +1,7 @@
 
-/* =========================================
-   LUMIÈRE - GLOBAL STYLES
-========================================= */
+/* ==============================
+   متغیرهای اصلی رنگ‌بندی سایت
+============================== */
 
 :root {
   --primary: #3E1D2C;
@@ -13,6 +13,11 @@
   --discount: #BE5C64;
   --text: #25121B;
 }
+
+
+/* ==============================
+   تنظیمات عمومی و پایه سایت
+============================== */
 
 *,
 *::before,
@@ -51,6 +56,11 @@ select {
 button {
   cursor: pointer;
 }
+
+
+/* ==============================
+   ساختار عمومی صفحات و بخش‌ها
+============================== */
 
 .page-container,
 .page-section {
@@ -101,9 +111,9 @@ button {
 }
 
 
-/* =========================================
-   HEADER
-========================================= */
+/* ==============================
+   هدر و منوی اصلی سایت
+============================== */
 
 .site-header {
   position: sticky;
@@ -163,6 +173,11 @@ button {
   transition: all 0.3s ease;
 }
 
+
+/* ==============================
+   آیکون سبد خرید در هدر
+============================== */
+
 .header-cart {
   color: white;
   background: var(--primary);
@@ -194,38 +209,57 @@ button {
 }
 
 
-/* =========================================
-   HERO BANNER
-========================================= */
+/* ==============================
+   بنر اصلی صفحه خانه
+============================== */
 
+/* بنر اصلی صفحه خانه */
 .hero-banner {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
   background-image: url("./components/img/img.jpeg");
   background-position: center 60%;
   background-size: cover;
-  padding: 56px 16px;
+  background-repeat: no-repeat;
+  padding: 40px 16px;
+  margin-bottom: 25px;
 }
 
+/* محل قرارگیری متن بنر */
 .hero-inner {
-  width: 100%;
-  max-width: 1280px;
-  margin: 0 auto;
+  position: absolute;
+  left: 6%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42%;
+  max-width: 560px;
+  margin: 0;
+  direction: rtl;
+  text-align: right;
 }
 
+/* عنوان بنر */
 .hero-title {
-  font-size: 32px;
+  font-size: 30px;
   font-weight: 800;
+  line-height: 1.7;
   color: #3b232b;
   margin: 0;
 }
 
+/* توضیحات بنر */
 .hero-desc {
-  margin-top: 12px;
+  margin-top: 10px;
   margin-bottom: 0;
   color: #374151;
+  font-size: 15px;
 }
 
+/* دکمه بنر */
 .hero-btn {
-  margin-top: 24px;
+  margin-top: 20px;
   display: inline-block;
   background-color: #3b232b;
   color: white;
@@ -240,10 +274,29 @@ button {
   background-color: #52323d;
 }
 
+/* نمایش بنر در موبایل */
+@media (max-width: 767px) {
+  .hero-banner {
+    min-height: 210px;
+  }
 
-/* =========================================
-   FEATURES
-========================================= */
+  .hero-inner {
+    width: 85%;
+    left: 7%;
+  }
+
+  .hero-title {
+    font-size: 22px;
+  }
+
+  .hero-desc {
+    font-size: 12px;
+  }
+}
+
+/* ==============================
+   ویژگی‌ها و خدمات صفحه خانه
+============================== */
 
 .features-wrapper {
   max-width: 1280px;
@@ -266,16 +319,18 @@ button {
 }
 
 
-/* =========================================
-   PRODUCTS
-========================================= */
+/* ==============================
+   کارت محصولات صفحه خانه
+============================== */
 
+/* چیدمان محصولات صفحه اصلی */
 .products-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 20px;
+  gap: 6px;
 }
 
+/* کارت محصول */
 .product-card {
   min-width: 0;
   background-color: white;
@@ -286,9 +341,10 @@ button {
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
 }
 
+/* کادر تصویر محصولات */
 .product-img-box {
   width: 100%;
-  height: 210px;
+  height: 200px;
   background-color: #fdfafb;
   display: flex;
   align-items: center;
@@ -297,6 +353,7 @@ button {
   overflow: hidden;
 }
 
+/* تصویر محصولات صفحه اصلی */
 .product-img-box img,
 .product-img {
   max-width: 100%;
@@ -307,6 +364,7 @@ button {
   display: block;
 }
 
+/* اطلاعات محصول */
 .product-body {
   padding: 12px 14px;
   display: flex;
@@ -315,6 +373,7 @@ button {
   flex: 1;
 }
 
+/* نام محصول */
 .product-title {
   margin: 0;
   font-size: 14px;
@@ -322,12 +381,14 @@ button {
   color: #3b232b;
 }
 
+/* قیمت محصول */
 .product-price {
   margin: 0;
   font-size: 13px;
   color: #555;
 }
 
+/* دکمه‌های محصول و سبد خرید */
 .product-btn,
 .add-cart-btn {
   margin-top: auto;
@@ -340,15 +401,77 @@ button {
   transition: 0.2s;
 }
 
+/* هاور دکمه‌ها */
 .product-btn:hover,
 .add-cart-btn:hover {
   background-color: #89505F;
 }
 
+/* کادر عکس محصولات در کارت‌های فعلی */
+.shop-product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5d6e0;
+}
 
-/* =========================================
-   PROMO BANNERS
-========================================= */
+/* دکمه نگهدارنده عکس بدون حاشیه */
+.shop-product-open {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+/* تصویر عطر */
+.shop-product-open img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border: none;
+}
+
+/* کوچک‌تر کردن کارت محصولات */
+.shop-product-card {
+  max-width: 300px;
+  justify-self: center;
+}
+
+/* کمی جمع‌وجورتر شدن فضای اطلاعات محصول */
+.shop-product-info {
+  padding: 8px 5px;
+}
+
+/* توضیحات محصول */
+.shop-product-description {
+  margin: 10px 0 14px;
+  padding: 0 5px;
+  color: #66535d;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 2.1;
+  text-align: right;
+  direction: rtl;
+  min-height: 105px;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+/* ==============================
+   بنرهای تبلیغاتی صفحه خانه
+============================== */
 
 .promo-grid {
   display: grid;
@@ -411,9 +534,9 @@ button {
 }
 
 
-/* =========================================
-   CONTACT PAGE
-========================================= */
+/* ==============================
+   صفحه تماس با ما
+============================== */
 
 .contact-page {
   direction: rtl;
@@ -422,6 +545,8 @@ button {
   padding: 0 20px;
   color: var(--text);
 }
+
+/* کارت‌های اطلاعات تماس */
 
 .contact-info-grid {
   display: grid;
@@ -461,6 +586,9 @@ button {
   margin: 0;
   color: #60434D;
 }
+
+
+/* فرم تماس و تصویر کنار آن */
 
 .contact-main {
   display: grid;
@@ -566,6 +694,9 @@ button {
   margin-right: 8px;
 }
 
+
+/* تصویر و نوشته روی تصویر در صفحه تماس */
+
 .contact-image-box {
   position: relative;
   min-height: 420px;
@@ -595,6 +726,9 @@ button {
 .contact-image-text span {
   font-size: 40px;
 }
+
+
+/* شبکه‌های اجتماعی و نقشه تماس */
 
 .contact-bottom {
   display: grid;
@@ -696,108 +830,9 @@ button {
 }
 
 
-/* =========================================
-   PRODUCT DETAILS
-========================================= */
-
-.product-details {
-  width: calc(100% - 32px);
-  max-width: 1150px;
-  margin: 60px auto;
-  padding: 45px;
-  display: flex;
-  align-items: center;
-  gap: 65px;
-  background: #F3D4DC;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  direction: rtl;
-}
-
-.details-image {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--background);
-  border-radius: 18px;
-  padding: 25px;
-}
-
-.details-image img {
-  width: 100%;
-  max-width: 360px;
-  height: 400px;
-  object-fit: contain;
-  border-radius: 12px;
-}
-
-.details-info {
-  flex: 1;
-  min-width: 0;
-  color: var(--text);
-}
-
-.details-label {
-  color: var(--discount);
-  font-size: 13px;
-  letter-spacing: 3px;
-}
-
-.details-info h1 {
-  font-size: 30px;
-  margin: 18px 0 10px;
-  color: var(--primary);
-}
-
-.details-brand {
-  color: #8A626E;
-  font-size: 16px;
-}
-
-.details-divider {
-  width: 70px;
-  height: 2px;
-  background: var(--discount);
-  margin: 25px 0;
-}
-
-.details-description {
-  line-height: 2.2;
-  color: #60434D;
-  font-size: 15px;
-}
-
-.details-price {
-  font-size: 25px;
-  font-weight: bold;
-  color: var(--primary);
-  margin: 30px 0;
-}
-
-.details-price span {
-  font-size: 15px;
-}
-
-.details-cart-btn {
-  background: var(--primary);
-  color: white;
-  border: none;
-  padding: 15px 35px;
-  border-radius: 10px;
-  font-size: 15px;
-  transition: 0.3s;
-}
-
-.details-cart-btn:hover {
-  background: var(--discount);
-}
-
-
-/* =========================================
-   ABOUT PAGE
-========================================= */
+/* ==============================
+   صفحه درباره ما
+============================== */
 
 .about-page {
   direction: rtl;
@@ -806,6 +841,8 @@ button {
   padding: 0 20px;
   color: var(--text);
 }
+
+/* بخش معرفی و تصویر */
 
 .about-intro {
   display: grid;
@@ -854,6 +891,269 @@ button {
   margin-bottom: 12px;
 }
 
+/* =================================
+   صفحه درباره ما - About
+================================= */
+
+.about-page {
+  direction: rtl;
+  padding: 45px 5%;
+  color: var(--primary);
+}
+
+/* معرفی برند */
+.about-intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 45px;
+  padding: 35px;
+  border-radius: 28px;
+  background: #fff8fa;
+  box-shadow: 0 8px 30px rgba(62, 29, 44, .07);
+}
+
+/* تصویر معرفی */
+.about-image {
+  height: 390px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--light-pink);
+}
+
+.about-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform .4s ease;
+}
+
+.about-image img:hover {
+  transform: scale(1.04);
+}
+
+/* متن معرفی */
+.about-intro-text {
+  padding: 15px;
+}
+
+.about-eyebrow {
+  display: inline-block;
+  margin-bottom: 12px;
+  color: #a45c77;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+}
+
+.about-intro-text h1 {
+  margin: 0 0 22px;
+  font-size: 29px;
+  line-height: 1.8;
+  color: var(--primary);
+}
+
+.about-intro-text p {
+  color: #725967;
+  font-size: 14px;
+  line-height: 2.3;
+  margin: 0 0 12px;
+}
+
+.about-signature {
+  display: inline-block;
+  margin-top: 15px;
+  color: #b77b91;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 5px;
+}
+
+/* ماموریت برند */
+.about-mission {
+  position: relative;
+  margin-top: 35px;
+  padding: 45px 12%;
+  overflow: hidden;
+  border-radius: 25px;
+  background: linear-gradient(135deg, #f3d4dc, #fff0f4);
+  text-align: center;
+}
+
+.about-mission h2 {
+  margin: 0 0 15px;
+  font-size: 25px;
+  color: var(--primary);
+}
+
+.about-mission p {
+  max-width: 750px;
+  margin: auto;
+  color: #664657;
+  font-size: 14px;
+  line-height: 2.5;
+}
+
+.about-mission-icon {
+  display: block;
+  margin-top: 20px;
+  color: #a45c77;
+  font-size: 25px;
+}
+
+/* عنوان بخش ویژگی‌ها */
+.about-features {
+  margin-top: 55px;
+}
+
+.about-section-heading {
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.about-section-heading h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+  color: var(--primary);
+}
+
+.about-section-heading p {
+  margin: 0;
+  color: #8c6b7a;
+  font-size: 13px;
+}
+
+/* کارت‌های ویژگی */
+.about-features-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.about-feature-card {
+  padding: 25px 12px;
+  border: 1px solid #f0d4de;
+  border-radius: 19px;
+  background: #fff9fb;
+  text-align: center;
+  transition: .25s ease;
+}
+
+.about-feature-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 10px 22px rgba(62, 29, 44, .09);
+  background: white;
+}
+
+/* آیکون ویژگی‌ها */
+.about-feature-icon {
+  width: 55px;
+  height: 55px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #f7e0e7;
+  color: #8c405c;
+  font-size: 21px;
+}
+
+.about-feature-card h3 {
+  margin: 0 0 8px;
+  color: var(--primary);
+  font-size: 13px;
+}
+
+.about-feature-card p {
+  margin: 0;
+  color: #8c7180;
+  font-size: 11px;
+  line-height: 1.9;
+}
+
+/* جمله پایانی صفحه */
+.about-quote {
+  margin-top: 35px;
+  padding: 35px 15px;
+  border-radius: 22px;
+  background: #4b2035;
+  color: white;
+  text-align: center;
+}
+
+.about-quote > i {
+  color: #e9b9ca;
+  font-size: 25px;
+}
+
+.about-quote h2 {
+  margin: 12px 0;
+  font-size: 22px;
+}
+
+.about-quote span {
+  color: #e9b9ca;
+  font-size: 11px;
+  letter-spacing: 4px;
+}
+
+/* واکنش‌گرایی تبلت */
+@media (max-width: 1024px) {
+  .about-features-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .about-intro {
+    gap: 25px;
+  }
+}
+
+/* واکنش‌گرایی موبایل */
+@media (max-width: 767px) {
+  .about-page {
+    padding: 25px 15px;
+  }
+
+  .about-intro {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 15px;
+  }
+
+  .about-image {
+    height: 260px;
+  }
+
+  .about-intro-text {
+    padding: 8px;
+  }
+
+  .about-intro-text h1 {
+    font-size: 23px;
+  }
+
+  .about-mission {
+    padding: 35px 20px;
+  }
+
+  .about-mission h2,
+  .about-section-heading h2 {
+    font-size: 21px;
+  }
+
+  .about-features-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .about-quote h2 {
+    font-size: 18px;
+  }
+}
+/* ماموریت و هدف فروشگاه */
+
 .about-mission {
   text-align: center;
   padding: 25px 20px 35px;
@@ -875,6 +1175,9 @@ button {
   color: #60434D;
 }
 
+
+/* ویژگی‌های فروشگاه در صفحه درباره ما */
+
 .about-features {
   text-align: center;
   padding: 10px 0 25px;
@@ -889,6 +1192,11 @@ button {
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 15px;
 }
+
+
+/* ==============================
+   کارت‌های ویژگی صفحه درباره ما
+============================== */
 
 .about-feature-card {
   min-height: 125px;
@@ -922,9 +1230,9 @@ button {
 }
 
 
-/* =========================================
-   FOOTER
-========================================= */
+/* ==============================
+   فوتر و بخش پایینی سایت
+============================== */
 
 .site-footer {
   background: var(--primary);
@@ -967,9 +1275,9 @@ button {
 }
 
 
-/* =========================================
-   TABLET RESPONSIVE
-========================================= */
+/* ==============================
+   تنظیمات واکنش‌گرایی تبلت
+============================== */
 
 @media (max-width: 1024px) {
 
@@ -989,22 +1297,19 @@ button {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .product-details {
-    gap: 30px;
-    padding: 30px;
-  }
-
   .about-intro {
     gap: 25px;
   }
 }
 
 
-/* =========================================
-   MOBILE RESPONSIVE
-========================================= */
+/* ==============================
+   تنظیمات واکنش‌گرایی موبایل
+============================== */
 
 @media (max-width: 767px) {
+
+  /* هدر و منوی موبایل */
 
   .site-header {
     padding: 12px 0;
@@ -1032,6 +1337,9 @@ button {
     font-size: 13px;
   }
 
+
+  /* بنر اصلی */
+
   .hero-banner {
     padding: 40px 16px;
   }
@@ -1045,6 +1353,9 @@ button {
     font-size: 13px;
   }
 
+
+  /* ویژگی‌های صفحه خانه */
+
   .features-wrapper {
     margin-top: 20px;
   }
@@ -1054,6 +1365,9 @@ button {
     gap: 12px;
     font-size: 12px;
   }
+
+
+  /* کارت محصولات صفحه خانه */
 
   .products-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1083,6 +1397,9 @@ button {
     padding: 8px 9px;
   }
 
+
+  /* بنرهای تبلیغاتی */
+
   .promo-grid {
     grid-template-columns: 1fr;
     gap: 14px;
@@ -1097,6 +1414,9 @@ button {
     font-size: 18px;
   }
 
+
+  /* عنوان بخش‌ها */
+
   .section-title {
     font-size: 17px;
   }
@@ -1105,44 +1425,8 @@ button {
     font-size: 23px;
   }
 
-  .product-details {
-    flex-direction: column;
-    width: calc(100% - 24px);
-    margin: 20px auto;
-    padding: 16px;
-    gap: 20px;
-  }
 
-  .details-image,
-  .details-info {
-    width: 100%;
-  }
-
-  .details-image {
-    padding: 15px;
-  }
-
-  .details-image img {
-    height: 260px;
-  }
-
-  .details-info h1 {
-    font-size: 22px;
-  }
-
-  .details-description {
-    font-size: 13px;
-  }
-
-  .details-price {
-    font-size: 21px;
-    margin: 20px 0;
-  }
-
-  .details-cart-btn {
-    width: 100%;
-    padding: 13px;
-  }
+  /* صفحات تماس با ما و درباره ما */
 
   .contact-page,
   .about-page {
@@ -1200,6 +1484,9 @@ button {
     font-size: 19px;
   }
 
+
+  /* صفحه درباره ما در موبایل */
+
   .about-intro {
     grid-template-columns: 1fr;
     gap: 15px;
@@ -1237,6 +1524,9 @@ button {
     padding: 14px 8px;
   }
 
+
+  /* فوتر در موبایل */
+
   .site-footer {
     margin-top: 30px;
     padding: 28px 0 18px;
@@ -1248,9 +1538,9 @@ button {
 }
 
 
-/* =========================================
-   SMALL MOBILE
-========================================= */
+/* ==============================
+   تنظیمات موبایل‌های کوچک
+============================== */
 
 @media (max-width: 380px) {
 
@@ -1291,3 +1581,528 @@ button {
 }
 
 
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap");
+
+/* استایل کارت محصولات صفحه اصلی */
+.shop-product-card {
+  min-width: 0;
+  overflow: hidden;
+  padding: 7px;
+  border: 1px solid rgba(239, 198, 212, .9);
+  border-radius: 17px;
+  background: rgba(255,255,255,.65);
+  box-shadow: 0 4px 12px rgba(89, 40, 59, .08);
+  transition: transform .2s, box-shadow .2s;
+}
+
+.shop-product-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 18px rgba(89, 40, 59, .13);
+}
+
+/* کادر تصویر محصول */
+.shop-product-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.12 / 1;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5d6e0;
+}
+
+/* تصویر محصول */
+.shop-product-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* اطلاعات محصول */
+.shop-product-info {
+  padding: 8px 3px 3px;
+  text-align: center;
+}
+
+/* نام محصول */
+.shop-product-info h3 {
+  min-height: 24px;
+  margin: 0 0 3px;
+  color: #291923;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.7;
+}
+
+/* قیمت محصول */
+.shop-price {
+  min-height: 25px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1px;
+  margin-bottom: 7px;
+}
+
+.shop-price strong {
+  color: #6b2e45;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* دکمه افزودن به سبد خرید */
+.shop-add-button {
+  width: 100%;
+  min-height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 6px 5px;
+  border: 0;
+  border-radius: 22px;
+  background: #4b2035;
+  color: white;
+  font: inherit;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background .2s;
+}
+
+.shop-add-button:hover {
+  background: #351523;
+}
+
+/* واکنش‌گرایی کارت محصولات صفحه اصلی */
+
+/* تبلت */
+@media (max-width: 1050px) {
+  .products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* موبایل */
+@media (max-width: 460px) {
+  .product-title {
+    font-size: 11px;
+  }
+
+  .add-cart-btn {
+    font-size: 10px;
+  }
+}
+
+.product-details-page {
+  background: #fff0f2;
+  min-height: 650px;
+  color: #4b2035;
+}
+
+.product-breadcrumb {
+  color: #987780;
+  font-size: 14px;
+}
+
+.product-breadcrumb span:first-child {
+  cursor: pointer;
+}
+
+.product-breadcrumb strong {
+  color: #4b2035;
+}
+
+.product-gallery,
+.product-details-info {
+  background: rgba(255, 255, 255, 0.35);
+  border: 1px solid #f2d2d9;
+  border-radius: 22px;
+  overflow: hidden;
+}
+
+.product-main-image {
+  height: 500px;
+  position: relative;
+  background: #f8dce2;
+}
+
+.product-main-image > img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.details-discount {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: #a64d68;
+  color: white;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.image-zoom-button {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: white;
+  color: #4b2035;
+}
+
+.product-thumbnails {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  padding: 15px;
+  overflow-x: auto;
+}
+
+.product-thumbnail {
+  width: 95px;
+  height: 95px;
+  flex: 0 0 95px;
+  padding: 4px;
+  border: 1px solid #e9c5cf;
+  border-radius: 12px;
+  background: #f9e5e9;
+  cursor: pointer;
+}
+
+.product-thumbnail.active {
+  border: 2px solid #762c48;
+}
+
+.product-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+
+
+.product-details-info {
+  padding: 25px 30px;
+}
+
+.details-badge {
+  display: inline-block;
+  background: #f6d5df;
+  color: #9c294d;
+  padding: 7px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+}
+
+.details-title {
+  color: #4b2035;
+  font-size: 32px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+.details-subtitle {
+  font-size: 19px;
+  margin-bottom: 12px;
+}
+
+.details-rating {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #d49c35;
+  margin-bottom: 20px;
+}
+
+.rating-count {
+  color: #987780;
+  font-size: 13px;
+}
+
+.product-details-info hr {
+  border-color: #e9cbd2;
+  opacity: 1;
+  margin: 18px 0;
+}
+
+.details-price-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+.details-price-section del {
+  display: block;
+  color: #999;
+  font-size: 14px;
+}
+
+.details-price-section h3 {
+  color: #4b2035;
+  font-size: 25px;
+  font-weight: 800;
+  margin: 8px 0 0;
+}
+
+.details-discount-label {
+  background: #f6d5df;
+  color: #9c294d;
+  padding: 8px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.details-description {
+  line-height: 2;
+  font-size: 15px;
+}
+
+.details-properties > div {
+  display: flex;
+  justify-content: space-between;
+  padding: 8px 0;
+}
+
+.details-properties span {
+  color: #987780;
+}
+
+.details-quantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px 0;
+}
+
+.quantity-control {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  background: #f6d5df;
+  border-radius: 25px;
+  padding: 5px 12px;
+}
+
+.quantity-control button {
+  border: 0;
+  background: transparent;
+  color: #4b2035;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.details-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.details-add-button {
+  flex: 1;
+  border: 0;
+  border-radius: 12px;
+  padding: 14px;
+  background: #4b2035;
+  color: white;
+  font-weight: 600;
+}
+
+.details-add-button:hover {
+  background: #351523;
+}
+
+.details-favorite-button {
+  width: 65px;
+  border: 0;
+  border-radius: 12px;
+  background: #f6d5df;
+  color: #8b294b;
+  font-size: 23px;
+}
+
+.details-services {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 25px;
+  padding-top: 18px;
+  border-top: 1px solid #e9cbd2;
+}
+
+.details-services div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.details-services i {
+  font-size: 20px;
+  color: #4b2035;
+}
+
+@media (max-width: 768px) {
+  .product-main-image {
+    height: 330px;
+  }
+
+  .product-details-info {
+    padding: 22px 18px;
+  }
+
+  .details-title {
+    font-size: 25px;
+  }
+
+  .product-thumbnail {
+    width: 75px;
+    height: 75px;
+    flex-basis: 75px;
+  }
+
+  .details-services {
+    justify-content: center;
+  }
+}
+
+
+/* دکمه آیکون جستجو در هدر */
+.header-icon-button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  font-size: 17px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+/* پنل اصلی جستجو */
+.header-search-panel {
+  position: absolute;
+  top: calc(100% + 12px);
+  width: 420px;
+  max-width: calc(100vw - 30px);
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+  z-index: 1100;
+  left: 0;
+right: auto;
+}
+
+/* بخش ورودی جستجو */
+.header-search-input {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--background);
+  border-radius: 10px;
+  padding: 10px;
+  color: var(--primary);
+}
+
+.header-search-input input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--text);
+}
+
+.header-search-input button {
+  border: none;
+  background: transparent;
+  color: var(--primary);
+  cursor: pointer;
+  font-size: 16px;
+}
+
+/* لیست نتایج جستجو */
+.header-search-results {
+  margin-top: 12px;
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+/* هر محصول در نتایج جستجو */
+.header-search-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px;
+  border: none;
+  border-bottom: 1px solid #f1dce1;
+  background: white;
+  text-align: right;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text);
+}
+
+.header-search-result:hover {
+  background: var(--background);
+}
+
+/* تصویر محصول در نتایج */
+.header-search-result img {
+  width: 48px;
+  height: 48px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+/* عنوان و برند محصول */
+.header-search-result span {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  flex: 1;
+}
+
+.header-search-result strong {
+  font-size: 13px;
+}
+
+.header-search-result small {
+  font-size: 11px;
+  color: #86616c;
+}
+
+/* فلش کنار نتیجه */
+.header-search-result > i {
+  color: var(--primary);
+}
+
+/* پیام نبودن نتیجه */
+.header-search-empty {
+  text-align: center;
+  padding: 15px;
+  color: #86616c;
+  font-size: 13px;
+  margin: 0;
+}
+
+/* تنظیم پنل جستجو برای موبایل */
+@media (max-width: 576px) {
+  .header-search-panel {
+    right: 0;
+    left: 0;
+    width: auto;
+  }
+}
+
+ 

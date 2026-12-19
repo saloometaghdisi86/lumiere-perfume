@@ -1,7 +1,7 @@
 
 import ProductCard from './ProductCard';
 
-const products = [
+ export const products = [
   {
     id: 1,
     title: 'Baccarat Rouge 540',
@@ -9,6 +9,9 @@ const products = [
     description: 'رایحه‌ای گرم، شیرین و لوکس با نت‌های زعفران، یاس و چوب عنبر.',
     price: '15.000.000',
     image: '/pimg/p7.jpeg',
+     gender: 'مشترک',
+    size: '70ml',
+    color: 'کهربایی'
   },
   {
     id: 2,
@@ -17,6 +20,9 @@ const products = [
     description: 'عطری گرم و گلی با ترکیبی از اسطوخودوس، شکوفه پرتقال و وانیل.',
     price: '26.000.000',
     image: '/pimg/p8.jpeg',
+     gender: 'زنانه',
+    size: '90ml',
+    color: 'طلایی'
   },
   {
     id: 3,
@@ -25,6 +31,9 @@ const products = [
     description: 'رایحه‌ای چوبی و میوه‌ای با نت‌های آناناس، انگور سیاه و مشک.',
     price: '40.000.000',
     image: '/pimg/p9.jpeg',
+     gender: 'مردانه',
+    size: '100ml',
+    color: 'نقره‌ای'
   },
   {
     id: 4,
@@ -33,6 +42,9 @@ const products = [
     description: 'عطری خنک و لطیف با رایحه انار، یوزو، گل صدتومانی و مشک.',
     price: '17.000.000',
     image: '/pimg/p10.jpeg',
+     gender: 'زنانه',
+    size: '90ml',
+    color: 'صورتی'
   },
 ];
 

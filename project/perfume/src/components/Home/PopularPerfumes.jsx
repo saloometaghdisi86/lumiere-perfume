@@ -1,13 +1,16 @@
 import ProductCard from './ProductCard';
 
-const popularProducts = [
+export const popularProducts = [
   {
     id: 1,
     title: 'Paco Rabanne 1 Million',
     price: '11.000.000',
     image: '/pimg/p1.jpeg',
     description: 'عطری گرم و شیرین با ترکیبی جذاب از رایحه‌های ادویه‌ای، چوبی و کهربایی. مناسب افرادی که رایحه‌های خاص و ماندگار را دوست دارند',
-    brand : 'Paco Rabanne'
+    brand : 'Paco Rabanne',
+     gender: 'مردانه',
+     size: '100ml',
+     color: 'طلایی'
   },
   {
     id: 2,
@@ -15,7 +18,10 @@ const popularProducts = [
     price: '15.000.000',
     image: '/pimg/p2.jpeg',
      brand: 'Chloé',
-     description: 'عطری گلی و لطیف با ترکیبی از گل صدتومانی، فریزیا و رز که در پایان با رایحه گرم چوب سدر و عنبر همراه می‌شود.'
+     description: 'عطری گلی و لطیف با ترکیبی از گل صدتومانی، فریزیا و رز که در پایان با رایحه گرم چوب سدر و عنبر همراه می‌شود.',
+      gender: 'زنانه',
+  size: '70ml',
+  color: 'صورتی'
   },
   {
     id: 3,
@@ -23,7 +29,10 @@ const popularProducts = [
     price: '20.000.000',
     image: '/pimg/p3.jpeg',
      brand: 'Giorgio Armani',
-     description: 'عطری خنک و دریایی با ترکیبی از مرکبات، نت‌های دریایی و گیاهان معطر که حس تازگی و طراوت را منتقل می‌کند.'
+     description: 'عطری خنک و دریایی با ترکیبی از مرکبات، نت‌های دریایی و گیاهان معطر که حس تازگی و طراوت را منتقل می‌کند.',
+      gender: 'مردانه',
+  size: '100ml',
+  color: 'طلایی'
   },
   {
     id: 4,
@@ -31,7 +40,10 @@ const popularProducts = [
     price: '50.000.000',
     image: '/pimg/p4.jpeg',
      brand: 'Chanel',
-     description: 'عطری مرکباتی و گلی با ترکیبی از پرتقال، رز و یاس که با رایحه گرم وانیل و نعناع هندی کامل می‌شود.'
+     description: 'عطری مرکباتی و گلی با ترکیبی از پرتقال، رز و یاس که با رایحه گرم وانیل و نعناع هندی کامل می‌شود.',
+      gender: 'مردانه',
+  size: '100ml',
+  color: 'شفاف'
   },
 ];
 

@@ -1,4 +1,3 @@
-
 import { useState } from 'react';
 import MainLayout from './components/layout/MainLayout';
 import Home from './pages/Home';
@@ -7,26 +6,28 @@ import About from './pages/About';
 import Contact from './pages/Contact';
 import ProductDetails from './components/ProductDetails';
 
+import { popularProducts } from './components/Home/PopularPerfumes';
+import { products } from './components/Home/ProductsSection';
+
 function App() {
   const [page, setPage] = useState('home');
   const [cartItems, setCartItems] = useState([]);
   const [selectedProduct, setSelectedProduct] = useState(null);
 
+  const allProducts = [...popularProducts, ...products];
+
   function addToCart(product) {
-    console.log('محصول اضافه شد:', product);
-
-    setCartItems((currentItems) => {
-      return [...currentItems, product];
-    });
-  }
-
-  function ShowProductDetails(product) {
-    setSelectedProduct(product);
+    setCartItems((currentItems) => [...currentItems, product]);
   }
 
   function handlePageChange(newPage) {
-    setSelectedProduct(null);
     setPage(newPage);
+    setSelectedProduct(null);
+  }
+
+  function showProductDetails(product) {
+    setSelectedProduct(product);
+    setPage('details');
   }
 
   let currentPage;
@@ -35,30 +36,38 @@ function App() {
     currentPage = (
       <Home
         addToCart={addToCart}
-        showProductDetails={ShowProductDetails}
+        showProductDetails={showProductDetails}
       />
     );
   } else if (page === 'shop') {
-    currentPage = <Shop addToCart={addToCart}  showProductDetails={ShowProductDetails}/>;
+    currentPage = (
+      <Shop
+        addToCart={addToCart}
+        showProductDetails={showProductDetails}
+      />
+    );
   } else if (page === 'about') {
     currentPage = <About />;
   } else if (page === 'contact') {
     currentPage = <Contact />;
-  }
-
-  const pageContent = selectedProduct
-    ? <ProductDetails
+  } else if (page === 'details' && selectedProduct) {
+    currentPage = (
+      <ProductDetails
         product={selectedProduct}
-        addToCart={addToCart}
+        onAddToCart={addToCart}
+        onNavigate={handlePageChange}
       />
-    : currentPage;
+    );
+  }
 
   return (
     <MainLayout
       setPage={handlePageChange}
       cartCount={cartItems.length}
+      products={allProducts}
+      showProductDetails={showProductDetails}
     >
-      {pageContent}
+      {currentPage}
     </MainLayout>
   );
 }
